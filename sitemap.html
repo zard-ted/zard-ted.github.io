@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 
@@ -9,7 +10,6 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-7WCS0HRECR');
 </script>
 
@@ -20,7 +20,7 @@
 
   <meta name="description" content="ZARDノートのサイトマップ。ZARDの楽曲解説やコラムなど、サイト内の各ページをご案内します。">
 
-  <meta name="keywords" content="ZARD,ZARDノート,ZARD Notes,ZARD全曲,ZARD楽曲,ZARDコラム,坂井泉水さん,サイトマップ">
+  <meta name="keywords" content="ZARD,ザード,ZARDノート,ZARD全曲,ZARD楽曲,ZARDコラム,坂井泉水さん,サイトマップ">
 
   <link rel="canonical" href="https://zard-ted.github.io/sitemap.html">
 
@@ -28,16 +28,14 @@
   <meta property="og:description" content="ZARDノートのサイトマップ。ZARDの楽曲解説やコラムなど、サイト内の各ページをご案内します。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zard-ted.github.io/sitemap.html">
-  <meta property="og:site_name" content="ZARD Notes">
+  <meta property="og:site_name" content="ZARDノート">
 
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="style.css">
 
 </head>
 
-
 <body>
-
 
 <!-- 共通ヘッダー -->
 <div id="header-include"></div>
@@ -47,10 +45,11 @@ fetch('header.html')
   .then(response => response.text())
   .then(data => {
     document.getElementById('header-include').innerHTML = data;
-    document.getElementById('hero-title').textContent = 'サイトマップ';
-  });
+    const heroTitle = document.getElementById('hero-title');
+    if (heroTitle) heroTitle.textContent = 'サイトマップ';
+  })
+  .catch(error => console.error(error));
 </script>
-
 
 <main>
 
@@ -90,6 +89,12 @@ fetch('header.html')
 
   <p><a href="this-masquerade.html">15曲目 This Masquerade</a></p>
 
+  <p><a href="nemurenai-yoru-wo-daite.html">16曲目 眠れない夜を抱いて</a></p>
+
+  <p><a href="dangerous-tonight.html">17曲目 Dangerous Tonight</a></p>
+
+  <p><a href="dareka-ga-matteru.html">18曲目 誰かが待ってる</a></p>
+
   <p><a href="ready-go.html">59曲目 Ready, Go!</a></p>
 
   <p><a href="column-process.html">超変態的な歌詞を覚えたプロセス</a></p>
@@ -112,7 +117,6 @@ fetch('header.html')
 
 </main>
 
-
 <!-- 共通フッター -->
 <div id="footer-include"></div>
 
@@ -121,10 +125,9 @@ fetch('footer.html')
   .then(response => response.text())
   .then(data => {
     document.getElementById('footer-include').innerHTML = data;
-  });
+  })
+  .catch(error => console.error(error));
 </script>
 
-
 </body>
-
 </html>
